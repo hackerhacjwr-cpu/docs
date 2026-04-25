@@ -1,0 +1,156 @@
+---
+title: "PLCs: The Brains of Modern Automation"
+description: "A visual, slide-style introduction to Programmable Logic Controllers"
+icon: "microchip"
+---
+
+# PLCs: The Brains of Modern Automation
+
+<Note>
+**Presentation mode tip:** Use each `---` divider as a slide break while presenting.
+</Note>
+
+---
+
+## 1) What is a PLC?
+
+A **Programmable Logic Controller (PLC)** is a rugged industrial computer used to automate machines and processes.
+
+**Think of a PLC as:**
+- Eyes 👀 → reads sensors
+- Brain 🧠 → runs control logic
+- Hands 🤖 → drives motors, valves, relays
+
+---
+
+## 2) Why PLCs instead of regular computers?
+
+<CardGroup cols={3}>
+  <Card title="Reliable" icon="shield-check">
+    Built for heat, vibration, electrical noise, and 24/7 operation.
+  </Card>
+  <Card title="Real-time" icon="gauge-high">
+    Predictable scan cycles ensure deterministic control.
+  </Card>
+  <Card title="Maintainable" icon="wrench">
+    Electricians and technicians can quickly troubleshoot ladder logic.
+  </Card>
+</CardGroup>
+
+---
+
+## 3) Core PLC Architecture
+
+```text
+[ Sensors ] -> [ Input Module ] -> [ CPU + Memory ] -> [ Output Module ] -> [ Actuators ]
+```
+
+### Main building blocks
+1. **Power Supply** – powers the PLC rack.
+2. **CPU** – executes user program.
+3. **I/O Modules** – interface with field devices.
+4. **Communication Module** – Ethernet/IP, Modbus, PROFINET, etc.
+5. **Programming Device** – engineering laptop/software.
+
+---
+
+## 4) The PLC Scan Cycle
+
+<Steps>
+  <Step title="Read Inputs">
+    PLC snapshots all physical input states.
+  </Step>
+  <Step title="Execute Logic">
+    Program runs rung-by-rung / network-by-network.
+  </Step>
+  <Step title="Update Outputs">
+    Output image is written to field output channels.
+  </Step>
+  <Step title="Diagnostics + Communications">
+    Housekeeping, alarms, and network servicing.
+  </Step>
+</Steps>
+
+<Warning>
+Input changes during a scan are usually processed on the **next** scan unless interrupts are configured.
+</Warning>
+
+---
+
+## 5) Popular PLC Programming Languages (IEC 61131-3)
+
+| Language | Best For | Visual Style |
+|---|---|---|
+| Ladder Diagram (LD) | Discrete logic, relay replacement | Electrical schematic-like |
+| Function Block Diagram (FBD) | Process control, reusable blocks | Block/flow style |
+| Structured Text (ST) | Math, loops, complex algorithms | Pascal-like code |
+| Sequential Function Chart (SFC) | Step-by-step sequences | State machine style |
+
+---
+
+## 6) Ladder Logic Example (Motor Start/Stop)
+
+```text
+|----[/STOP]----[START]----+--------(MOTOR)----|
+|                          |
+|                          +----[MOTOR]--------|
+```
+
+### Behavior
+- `STOP` is normally-closed safety input.
+- `START` momentarily energizes `MOTOR` coil.
+- Seal-in contact `MOTOR` keeps output on until `STOP` opens.
+
+---
+
+## 7) PLC Applications Across Industry
+
+<CardGroup cols={2}>
+  <Card title="Manufacturing" icon="industry">
+    Conveyors, packaging lines, robotic cells, palletizers.
+  </Card>
+  <Card title="Process Plants" icon="flask">
+    Pumps, dosing, level/flow/pressure loops, batching.
+  </Card>
+  <Card title="Infrastructure" icon="water">
+    Water treatment, HVAC plants, power distribution.
+  </Card>
+  <Card title="Building Automation" icon="building">
+    Chillers, AHUs, access logic, energy optimization.
+  </Card>
+</CardGroup>
+
+---
+
+## 8) Safety & Best Practices
+
+- **Fail-safe design:** Use de-energize-to-trip where possible.
+- **Interlocks:** Implement permissives to prevent unsafe starts.
+- **Alarms & historian:** Log key events for troubleshooting and compliance.
+- **Version control:** Track PLC program revisions and change approvals.
+
+---
+
+## 9) PLC + SCADA + IIoT
+
+```text
+Field Devices <-> PLC <-> SCADA/HMI <-> Historian <-> Cloud Analytics / MES / ERP
+```
+
+- **PLC** handles deterministic control.
+- **SCADA/HMI** provides operator visibility.
+- **IIoT/Cloud** enables analytics, predictive maintenance, and KPI dashboards.
+
+---
+
+## 10) Closing Slide
+
+## Key takeaway
+
+PLCs remain the gold standard for reliable, real-time industrial automation.
+
+**If it moves, heats, fills, mixes, or packages at scale — there is probably a PLC behind it.**
+
+<Info>
+Want this deck adapted for beginners, electricians, or engineering students? Duplicate this page and tailor examples to your audience.
+</Info>
